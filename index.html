@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#131330">
+<meta name="description" content="Find your Christmas present.">
+<title>The Gift Hunt</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffcb51' d='M4 10H60V27Q50 32 60 37V54H4V37Q14 32 4 27Z'/%3E%3Cpath fill='%23251b40' d='M32 17L36 27L47 28L38 35L41 46L32 40L23 46L26 35L17 28L28 27Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?4d4c0d05">
+</head>
+<body data-state="home">
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="pad" viewBox="0 0 24 24"><path d="M7.5 5.5h9C20 5.5 21 9 22 15c.8 5-2.2 6.6-5.3 2.6l-1.6-2H8.9l-1.6 2C4.2 21.6 1.2 20 2 15 3 9 4 5.5 7.5 5.5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.5h.2M17.5 9.5h.2" stroke-width="2.2"/></symbol>
+<symbol id="steps" viewBox="0 0 24 24"><path d="M2 19h6v-5h6V9h6V4M3 9l8-6M3 5v4h4"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-11 16-11 16 0Z"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path d="M16 0C18 12 20 14 31 16C20 18 18 20 16 32C14 20 12 18 1 16C12 14 14 12 16 0Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 9Q19 12 16 15 M19 6Q25 12 19 18"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 10L21 15M21 10L16 15"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 4Q5 1 8 2.5L21 10.4Q23 12 21 13.6L8 21.5Q5 23 5 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="eyes" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 1 1 20 10Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="rotate" viewBox="0 0 32 24"><path d="M7 6C-2 8-1 16 15 16C35 16 34 6 23 5M11 12L16 16L11 20"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4V10H9M3 10A9 9 0 1 1 5 18"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M3 17H21Q18 14 18 10A6 6 0 1 0 6 10Q6 14 3 17ZM10 20Q12 23 14 20M12 2V4"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><path d="M2 8H22V12H2ZM4 12V21H20V12M12 8V21M12 8C1 9 5-5 12 8C19-5 23 9 12 8Z"/></symbol>
+<symbol id="door" viewBox="0 0 24 24"><path d="M2 21H22M5 21V3H19V21M14 12H15M5 3L11 6V21"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M3 15V20H21V15M12 3V15L7 10M12 15L17 10"/></symbol>
+<symbol id="skip" viewBox="0 0 24 24"><path d="M4 5L15 12L4 19ZM19 5V19"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="logo" viewBox="0 0 48 40"><g transform="rotate(-16 24 20)"><path fill="currentColor" stroke="none" d="M5 6H43Q46 6 46 9V16A4 4 0 0 0 46 24V31Q46 34 43 34H5Q2 34 2 31V24A4 4 0 0 0 2 16V9Q2 6 5 6Z"/><path stroke="#302041" stroke-dasharray="2 4" d="M34 9V31"/><path d="M19 11L22 17L29 18L24 23L25 29L19 26L13 29L14 23L9 18L16 17Z" fill="#302041" stroke="none"/></g></symbol>
+</defs></svg>
+<div id="sky" aria-hidden="true"><canvas id="skyline"></canvas><div id="twinkles"></div></div>
+<canvas id="world" aria-label="A 3D model of Gråbrødretorv in Copenhagen that you can turn"></canvas>
+<div id="shade"></div>
+<header>
+<div class="brand"><svg><use href="#logo"/></svg>The Gift Hunt</div>
+<nav aria-label="Playback">
+<button id="restart" class="top circle" aria-label="Start over" title="Start over" hidden><svg><use href="#reset"/></svg></button>
+<button id="audio" class="top" aria-pressed="false"><svg><use href="#silent"/></svg><span>Sound off</span></button>
+</nav>
+</header>
+<main>
+<section id="home">
+<div class="intro">
+<div class="kicker"><i></i>Merry Christmas<i></i></div>
+<div id="pick"><h1>Who <em>are you?</em></h1><div id="people"></div></div>
+<div id="ready" hidden><h1 id="hello"></h1><p id="lead"></p>
+<div class="modes"><button class="primary" id="start"><svg><use href="#pad"/></svg>Play</button>
+<button id="watch"><svg><use href="#play"/></svg>Just watch</button></div>
+<button id="change">That's not me</button></div>
+</div>
+<div class="place"><svg><use href="#pin"/></svg>Gråbrødretorv, Copenhagen</div>
+<div id="rotateHint"><svg><use href="#rotate"/></svg>Drag to turn</div>
+</section>
+<section id="explore" hidden aria-label="Move the character">
+<div id="mission"><svg id="missionIcon"><use href="#pin"/></svg><span id="objective"></span><b id="metres"></b><i id="progressBar"></i></div>
+<div id="controlsHint" role="status"></div>
+<div id="joy" role="group" aria-label="Joystick. Drag in the direction you want to walk.">
+<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51"/><path d="m53 19 7-6 7 6M53 101l7 6 7-6M19 53l-6 7 6 7M101 53l6 7-6 7"/></svg>
+<span id="thumb"></span>
+</div>
+<div id="walkTools"><button id="perspective" class="top circle" aria-label="See more of the surroundings" title="See more of the surroundings"><svg><use href="#eyes"/></svg></button>
+<button id="assist" class="top"><svg><use href="#pin"/></svg>Show the way</button></div>
+</section>
+<section id="journey" hidden>
+<div id="floor" hidden><div class="floorname"></div><div class="track"><i></i></div></div>
+<div class="cue">
+<div id="speech" aria-live="polite"></div>
+<button id="action" class="primary" hidden></button>
+<div id="playback" hidden><button class="top circle" id="pauseTour" title="Pause" aria-label="Pause"><svg><use href="#pause"/></svg></button><button id="viewMode" class="top">Wider view</button><button id="skipBtn" class="top"><svg><use href="#skip"/></svg>To the door</button></div>
+</div>
+</section>
+<section id="supper" hidden>
+<div class="note lock">
+<div class="kicker"><i></i>Crack the code<i></i></div>
+<h2>Where's <em>the gift?</em></h2>
+<div id="gaetTest">Test: no hiding place added yet</div>
+<div id="word" role="img"></div>
+<div id="lights" role="img"></div>
+<p id="hint" aria-live="polite"></p>
+<div id="keys"></div>
+</div></section>
+<section id="finale" hidden>
+<article class="ticket">
+<div class="head"><svg><use href="#star"/></svg><span id="foundName"></span><svg><use href="#star"/></svg></div>
+<div class="ticketBody"><p id="foundLead"></p><h2><em id="place"></em></h2><div class="signature">Merry Christmas!</div></div>
+<div class="stub"><button id="again">Next person</button></div>
+</article>
+</section>
+</main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<noscript>Turn on JavaScript to find your present.</noscript>
+<script>
+(async()=>{
+ const V='?4d4c0d05',LYDE=["lyd/bank.mp3","lyd/patrick-sang.mp3","lyd/tur.mp3"];
+ const stop=()=>{document.querySelector('#pick').innerHTML='<h1>Scan the <em>QR code</em></h1><p style="margin-top:1em">You will find it under the Christmas tree.</p>';document.querySelector('#rotateHint').hidden=true};
+ try{
+  const b=Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']);
+  const hent=async f=>{const r=await fetch(f+V);if(!r.ok)throw Error(f);const d=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12))};
+  window.laasOp=async f=>LYDE.includes(f)?hent(f.replace('.mp3','.bin')):null;
+  const personer=new TextDecoder().decode(await hent('personer.bin'));
+  for(const f of ["three.js","sky.js","personer.js","model.js","district.js","house.js","play.js","stairs.js","gaet.js","ged.js","lyd.js","show.js"]){
+   const s=document.createElement('script');
+   if(f==='personer.js'){s.textContent=personer;document.body.append(s);continue}
+   await new Promise((ok,nej)=>{s.src=f+V;s.onload=ok;s.onerror=nej;document.body.append(s)})
+  }
+ }catch(e){stop();console.warn('Not opened:',e.name)}
+})();
+</script>
+</body></html>
