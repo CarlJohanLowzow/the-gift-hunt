@@ -485,7 +485,7 @@ $('#people').replaceChildren(...PERSONER.map(p=>{
  b.onclick=()=>{if(playing)initSound();vaelgPerson(p);valgtNu=true;angle=defaultAngle;turn=0;visValg();fanfare([67,72,76])};return b}));
 function visValg(){
  document.body.classList.toggle('met',valgtNu);$('#pick').hidden=valgtNu;$('#ready').hidden=!valgtNu;
- if(valgtNu){$('#hello').textContent='Hi '+valgt.navn+'!';$('#lead').textContent='There is a present for you on the 3rd floor. Can you find it?'}
+ if(valgtNu){$('#hello').textContent='Hi '+valgt.navn+'!';$('#lead').textContent='There is a present for you in my apartment. Can you find it?'}
 }
 $('#change').onclick=()=>{valgtNu=false;angle=defaultAngle;tilt=defaultTilt;turn=0;visValg()};
 go('home');requestAnimationFrame(animate);
