@@ -290,7 +290,7 @@ function knockScene(u){
  if(u<knock.end)caption(u>knock.end*.41?'OPEN UP!':'KNOCK KNOCK KNOCK!');
  if(!knock.sung&&u>knock.end+.1){knock.sung=true;gedSynger();caption('')}
  if(!knock.said&&u>knock.end+.1+PATRICK.fra){knock.said=true;ged.taler=t+PATRICK.til-PATRICK.fra;caption('PATRICK!')}
- if(knock.said&&!knock.ready&&u>knock.end+3.6){
+ if(knock.said&&!knock.ready&&u>knock.end+.1+PATRICK.til){
   knock.ready=true;caption('');action('door','Follow the G.O.A.T',knockFree?'roam':'enter')
  }
  const shake=u<knock.end&&!reduce?.012*sin(u*60)*Math.exp(-3*(u%.6)):0;
