@@ -255,7 +255,7 @@ function go(next){
  }else if(state==='depart'){homeView=valgtNu?portrait():overview(reduce?0:t);tone(72,.62,.13);tone(79,.91,.135,.17)}
  else if(state==='guess'){$('#supper').hidden=false;startGaet();fanfare([60,64,67,72,76])}
  else if(state==='found'){
- $('#finale').hidden=false;$('#place').textContent=gaet.ord;
+ $('#finale').hidden=false;$('#place').textContent=gaet.ord;$('#place').classList.toggle('lang',gaet.ord.length>18);
  $('#foundLead').textContent='Your clue to the hiding place:';$('#foundName').textContent='To '+valgt.navn;
  fanfare([60,64,67,71,72,76,79,84]);party(.5,.43,163);
  }else{

@@ -258,3 +258,7 @@ body.met .kicker{display:none}body.met .lock .kicker{display:flex}
 body.saga #rotateHint{display:none}
 @media(max-aspect-ratio:1/1){#saga{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 5vw}}
 #saga{margin-top:.7em}
+
+#place{overflow-wrap:break-word;text-wrap:balance}#place.lang{font-size:.78em;line-height:1.12}
+#place{word-spacing:.18em}
+@media(min-aspect-ratio:1/1) and (max-height:430px){.lock h2{display:none}.note.lock{top:57%}}
