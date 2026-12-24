@@ -249,3 +249,5 @@ body.met .kicker{display:none}body.met .lock .kicker{display:flex}
 @media(max-aspect-ratio:1/1){body.met[data-state=home] #shade{background:linear-gradient(0deg,#120f2cf2 22%,#120f2ccc 40%,transparent 56%)}body.met #rotateHint{display:none}}
 
 @media(max-aspect-ratio:1/1){#rotateHint{top:45%!important}}
+
+#spor{margin:.1em 0 .5em;font-weight:800;color:var(--honey);font-size:1.05rem}#spor[hidden]{display:none}

@@ -8,6 +8,7 @@ function startGaet(){
  gaet={ord:(mangler?'Not decided yet':valgt.gemmested).trim().toLocaleUpperCase('da'),brugt:new Set(),fejl:0,lys:LYS,slut:false,besked:''};
  // The Danish letters only appear when a hiding place needs them.
  ALFABET='ABCDEFGHIJKLMNOPQRSTUVWXYZ'+(/[ÆØÅ]/.test(gaet.ord)?'ÆØÅ':'');
+ $('#spor').textContent=valgt.spor||'';$('#spor').hidden=!valgt.spor;
  $('#gaetTest').hidden=!mangler;
  $('#keys').replaceChildren(...[...ALFABET].map(c=>{
   const b=document.createElement('button');b.textContent=c;b.dataset.c=c;b.onclick=()=>proev(c);return b}));

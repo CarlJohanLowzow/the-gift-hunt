@@ -8,7 +8,7 @@
 <meta name="description" content="Find your Christmas present.">
 <title>The Gift Hunt</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffcb51' d='M4 10H60V27Q50 32 60 37V54H4V37Q14 32 4 27Z'/%3E%3Cpath fill='%23251b40' d='M32 17L36 27L47 28L38 35L41 46L32 40L23 46L26 35L17 28L28 27Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?52a52445">
+<link rel="stylesheet" href="style.css?84eb6f27">
 </head>
 <body data-state="home">
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -77,6 +77,7 @@
 <div class="kicker"><i></i>Crack the code<i></i></div>
 <h2>Where's <em>the gift?</em></h2>
 <div id="gaetTest">Test: no hiding place added yet</div>
+<p id="spor" hidden></p>
 <div id="word" role="img"></div>
 <div id="lights" role="img"></div>
 <p id="hint" aria-live="polite"></p>
@@ -85,7 +86,7 @@
 <section id="finale" hidden>
 <article class="ticket">
 <div class="head"><svg><use href="#star"/></svg><span id="foundName"></span><svg><use href="#star"/></svg></div>
-<div class="ticketBody"><p id="foundLead"></p><h2><em id="place"></em></h2><div class="signature">Merry Christmas!</div></div>
+<div class="ticketBody"><p id="foundLead"></p><h2><em id="place"></em></h2><div class="signature">Now go and find it!</div></div>
 <div class="stub"><button id="again">Next person</button></div>
 </article>
 </section>
@@ -94,7 +95,7 @@
 <noscript>Turn on JavaScript to find your present.</noscript>
 <script>
 (async()=>{
- const V='?52a52445',LYDE=["lyd/bank.mp3","lyd/patrick-sang.mp3","lyd/tur.mp3"];
+ const V='?84eb6f27',LYDE=["lyd/bank.mp3","lyd/patrick-sang.mp3","lyd/tur.mp3"];
  const stop=()=>{document.querySelector('#pick').innerHTML='<h1>Scan the <em>QR code</em></h1><p style="margin-top:1em">You will find it under the Christmas tree.</p>';document.querySelector('#rotateHint').hidden=true};
  try{
   const b=Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));

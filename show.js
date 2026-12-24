@@ -256,7 +256,7 @@ function go(next){
  else if(state==='guess'){$('#supper').hidden=false;startGaet();fanfare([60,64,67,72,76])}
  else if(state==='found'){
  $('#finale').hidden=false;$('#place').textContent=gaet.ord;
- $('#foundLead').textContent='Your present is here:';$('#foundName').textContent='To '+valgt.navn;
+ $('#foundLead').textContent='Your clue to the hiding place:';$('#foundName').textContent='To '+valgt.navn;
  fanfare([60,64,67,71,72,76,79,84]);party(.5,.43,163);
  }else{
  $('#journey').hidden=false;
