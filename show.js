@@ -2,8 +2,11 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 let playing=true,ctx,master,beat=0,nextBeat=0;
 function initSound(){
- try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.5;master.connect(ctx.destination);nextBeat=ctx.currentTime+.05}
- if(ctx.state==='suspended')ctx.resume()}catch(e){playing=false;$('#audio').hidden=true}
+ try{
+ // iPhone: play like a music app, also when the ringer is switched off.
+ if(navigator.audioSession)try{navigator.audioSession.type='playback'}catch(e){}
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.5;master.connect(ctx.destination);nextBeat=ctx.currentTime+.05}
+ if(ctx.state!=='running')ctx.resume().catch(()=>{})}catch(e){playing=false;$('#audio').hidden=true}
 }
 function tone(note,len=.65,vol=.09,delay=0,kind='sine',drop=0){
  if(!ctx||!playing)return;

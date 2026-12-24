@@ -73,9 +73,11 @@ function musik(){
   synthStep++;nextBeat+=lydMode==='jul'?.15:.107
  }
 }
-document.addEventListener('visibilitychange',()=>{if(ctx)document.hidden?ctx.suspend():ctx.resume()});
+document.addEventListener('visibilitychange',()=>{if(ctx)(document.hidden?ctx.suspend():ctx.resume()).catch(()=>{})});
 // Browsers only allow sound after the first tap.
-addEventListener('pointerdown',()=>{if(playing&&!ctx){initSound();hentLyd()}},{once:true,capture:true});
+// Safari only accepts a finished tap, and may pause the sound after a call or a locked screen.
+for(const e of ['pointerdown','touchend','click'])addEventListener(e,()=>{if(playing&&(!ctx||ctx.state!=='running')){initSound();hentLyd()}},{capture:true,passive:true});
+addEventListener('gesturestart',e=>e.preventDefault());
 function sig(tekst,rate,pitch){
  if(!playing||!window.speechSynthesis)return;
  const u=new SpeechSynthesisUtterance(tekst);u.lang='en-US';u.rate=rate;u.pitch=pitch;u.volume=1;speechSynthesis.speak(u)
