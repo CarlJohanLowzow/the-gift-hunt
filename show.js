@@ -483,8 +483,13 @@ $('#people').replaceChildren(...PERSONER.map(p=>{
  const b=document.createElement('button'),i=document.createElement('i');
  i.textContent=p.navn[0];i.style.background=p.figurer[0].jakke;if(parseInt(p.figurer[0].jakke.slice(3,5),16)>190)i.style.color='#2b2140';b.append(i,p.navn);
  b.onclick=()=>{if(playing)initSound();vaelgPerson(p);valgtNu=true;angle=defaultAngle;turn=0;visValg();fanfare([67,72,76])};return b}));
+// The opening words are shown once per visit, before anyone is chosen.
+let sagaSet=false;
+$('#sagaStart').textContent=SAGA.start;$('#sagaCitat').textContent='“'+SAGA.citat+'”';$('#sagaSlut').textContent=SAGA.slut;$('#sagaKnap').textContent=SAGA.knap;
+$('#sagaKnap').onclick=()=>{sagaSet=true;if(playing)initSound();visValg();fanfare([60,64,67,72])};
 function visValg(){
- document.body.classList.toggle('met',valgtNu);$('#pick').hidden=valgtNu;$('#ready').hidden=!valgtNu;
+ document.body.classList.toggle('saga',!sagaSet);$('#saga').hidden=sagaSet;
+ document.body.classList.toggle('met',valgtNu);$('#pick').hidden=valgtNu||!sagaSet;$('#ready').hidden=!valgtNu;
  if(valgtNu){$('#hello').textContent='Hi '+valgt.navn+'!';$('#lead').textContent='There is a present for you in my apartment. Can you find it?'}
 }
 $('#change').onclick=()=>{valgtNu=false;angle=defaultAngle;tilt=defaultTilt;turn=0;visValg()};
